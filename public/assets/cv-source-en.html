@@ -7,7 +7,7 @@
   <style>
     @page { size: A4; margin: 14mm 12mm; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; color: #111827; line-height: 1.35; font-size: 10.6px; }
+    body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; color: #111827; line-height: 1.3; font-size: 10.6px; }
     h1 { font-size: 21px; margin: 0 0 3px; }
     .header { border-bottom: 2px solid #111827; padding-bottom: 8px; margin-bottom: 8px; }
     .title { font-size: 11.4px; color: #374151; font-weight: 600; margin-bottom: 4px; }
@@ -16,7 +16,7 @@
     .small.link { display: inline-block; background: #f3f4f6; color: #374151; padding: 2px 7px; border-radius: 4px; margin-top: 2px; }
     .grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 10px; }
     h2 { font-size: 11.2px; text-transform: uppercase; letter-spacing: 0.5px; margin: 8px 0 5px; border-bottom: 1px solid #d1d5db; padding-bottom: 2px; }
-    .item { margin-bottom: 5px; }
+    .item { margin-bottom: 5px; break-inside: avoid; page-break-inside: avoid; }
     .item-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
     .item-title { font-weight: 700; }
     .item-sub { font-weight: 600; color: #374151; }
@@ -27,25 +27,35 @@
     .chip { border: 1px solid #d1d5db; border-radius: 999px; padding: 2px 6px; font-size: 9.5px; background: #f9fafb; white-space: nowrap; }
     .section { break-inside: auto; page-break-inside: auto; }
     .projects li { margin-bottom: 3px; }
+    .header { display: flex; align-items: center; gap: 12px; }
+    .header .photo { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; flex: none; }
+    .header .info { flex: 1; }
   </style>
 </head>
 <body>
   <section class="header">
+    <img class="photo" src="moi.jpg" alt="DJAKPA Koffi">
+    <div class="info">
     <h1>DJAKPA Koffi Tepe Venougne</h1>
-    <div class="title">Lead Backend Engineer · DevSecOps · Laravel · NestJS / Node.js · Full-stack (Next.js / TypeScript)</div>
+    <div class="title">Founder of Fantôme (AI desktop assistant) · Lead Backend Engineer · Technical Project Manager · DevSecOps · NestJS / Node.js · Laravel · Full-stack (Next.js / TypeScript)</div>
     <div class="meta">Lomé, Togo · +228 70 29 83 24 · djakpakoffi7029@gmail.com · kof.coolify.sesachat.com · linkedin.com/in/djakpakoffi · github.com/kof70</div>
+    </div>
   </section>
 
   <section class="grid">
     <div>
       <div class="section">
         <h2>Profile</h2>
-        <p>Lead Backend Engineer and DevSecOps. Lead backend at alonu group: designed the alonu.shop API and migrated every group product onto a hardened self-hosted infrastructure - Coolify, Docker, CI/CD, WireGuard.</p>
+        <p>Software engineer focused on backend and security, with strong project management practice: I drive products from scoping to production. 20+ applications shipped (fintech, government ministries, e-commerce, events) and 20+ projects coordinated at Rekap: planning, deliverable tracking, partner coordination. I also organize large tech events (co-organizer of PyCon Togo).</p>
         <p>Fintech specialty: I designed the orchestration between a microfinance core-banking system (SOAP PERFECTWS) and the BCEAO PI-SPI instant-payment rails, and I integrate mobile money (PayGate, FeexPay or FedaPay depending on the product) across the products I build - the artisan platform, mobile apps, the chamber of trades, voting and ticketing. Accounting and payroll modules in the construction ERP and the ministry budget system. Also an AI agent designer (Kekeli, grounded only in official African data via BigQuery/Fivetran) and author of the Coolify MCP Server.</p>
+        <p>Founder of Fantôme, an AI desktop assistant that acts in your apps with your approval (Windows, Linux, Android beta), launched internationally in 2026. Initiator of FCN Togo (Federation of Digital Communities).</p>
+        <p>National AI Vibe Coding Specialist for GIZ (ProDigiT project, Sept. - Oct. 2026): I coached 30 young women tech founders from idea to working prototype with AI-assisted development.</p>
       </div>
 
       <div class="section">
         <h2>Flagship projects</h2>
+
+        <div class="item"><div class="item-head"><div class="item-title">Fantôme - AI desktop assistant (founder)</div></div><div>AI assistant that sees the screen, shows where to click and acts in applications (clicks, typing, settings) only after the user agrees. Island at the top of the screen (PC status, music, clipboard, timers, launcher), local voice (whisper.cpp, Piper). Tauri/Rust app for Windows and Linux (GNOME Shell extension), Android in beta, TypeScript/PostgreSQL server, signed updates released through GitHub Actions. Launched on Product Hunt and Reddit (Dec. 2026).</div><div class="small link">fantome.coolify.sesachat.com</div></div>
 
         <div class="item"><div class="item-head"><div class="item-title">Microfinance API - orchestrating core banking (PERFECTWS) ↔ PI-SPI (BCEAO)</div></div><div>NestJS backend orchestrating a microfinance core-banking system (SOAP PERFECTWS) and the BCEAO PI-SPI instant-payment rails, with reconciliation. Wallet, transfers, alias resolution, OAuth2, 31 PI-SPI endpoints, HMAC-SHA256 signed webhooks. Full end-to-end sandbox testing.</div></div>
 
@@ -57,21 +67,23 @@
 
         <div class="item"><div class="item-head"><div class="item-title">Coolify MCP Server - published npm package</div></div><div>Open-source MCP server (coolify-mcp-server-kof70) letting Claude, Cursor and Kiro operate a Coolify infrastructure (apps, databases, deployments) from an AI assistant. CI/CD, TypeScript, full API coverage.</div><div class="small link">npmjs.com/package/coolify-mcp-server-kof70 · github.com/kof70/coolify-mcp-server</div></div>
 
-        <div class="item"><div class="item-head"><div class="item-title">Construction ERP (v3.0.0, production)</div></div><div>Full platform for a construction company: sites, quotes, invoices, payroll, timesheets, inventory, accounting (PDF/Excel exports), mapping (Leaflet). Next.js/React, PostgreSQL, Docker, Vitest &amp; Playwright tests. 50+ shipped iterations.</div><div class="small link">btp.coolify.sesachat.com</div></div>
-
-        <div class="item"><div class="item-head"><div class="item-title">Afrique Informatique - Invoicing &amp; Accounting (Laravel)</div></div><div>Management application built with Laravel 12 for afriqueinformatique.net: admin dashboard, invoicing (quotes, invoices, approval workflow), accounting tracking, client/product databases. MySQL. Collaborative project.</div><div class="small link">facturel.afriqueinformatique.net</div></div>
+        <div class="item"><div class="item-head"><div class="item-title">Construction ERP (v3.0.0, production)</div></div><div>Full platform for a construction company: sites, quotes, invoices, payroll, timesheets, inventory, accounting (PDF/Excel exports), mapping (Leaflet). Next.js/React, PostgreSQL, Docker, Vitest &amp; Playwright tests. 50+ shipped iterations. Deployed for several client companies, one instance per client: AGFINTER (with its agfinter.com showcase site), SICONE (site module), and others.</div><div class="small link">btp.coolify.sesachat.com</div></div>
       </div>
 
       <div class="section">
         <h2>Professional Experience</h2>
 
-        <div class="item"><div class="item-head"><div class="item-title">Lead Backend Engineer & DevSecOps</div><div class="item-time">Oct. 2025 - Present</div></div><div class="item-sub">alonu group</div><div>Lead NestJS backend: API design, backend architecture, application security, migration and deployment of every product onto a self-hosted infrastructure (Coolify, Docker, CI/CD, private WireGuard mesh). Fintech backends: SOAP core banking, BCEAO PI-SPI, mobile money (PayGate, FeexPay or FedaPay depending on the product).</div></div>
+        <div class="item"><div class="item-head"><div class="item-title">Founder</div><div class="item-time">2026 - Present</div></div><div class="item-sub">Fantôme (AI desktop assistant)</div><div>End-to-end design, development and launch: Windows and Linux app, Android beta, server, bilingual website, release pipeline, security audit, international launch (Product Hunt, Reddit, directories).</div></div>
+
+        <div class="item"><div class="item-head"><div class="item-title">National Expert - AI Vibe Coding Specialist</div><div class="item-time">Sept. - Oct. 2026</div></div><div class="item-sub">GIZ (ProDigiT project) · WINS Global Consult, Lomé</div><div>Nanatech Summer Camp 2026, a pre-incubation program run by the Togo Digital Agency and Djanta Tech Hub with GIZ support. Within the AI Ready Studio: designing and leading the AI-assisted development sprint for 30 young women (10 teams: agritech, health, fintech, land registry, career guidance), scoping each prototype, hands-on technical support per team, then remote technical follow-up.</div></div>
+
+        <div class="item"><div class="item-head"><div class="item-title">Tech Lead & Project Manager · Backend / DevSecOps</div><div class="item-time">Oct. 2025 - Present</div></div><div class="item-sub">alonu group</div><div>Tech lead and project manager: I own each project end to end, break it down into Jira tickets, assign tasks to developers, track progress and sign off deliveries through to production. Lead NestJS backend: API design, backend architecture, application security, migration and deployment of every product onto a self-hosted infrastructure (Coolify, Docker, CI/CD, private WireGuard mesh).</div></div>
 
         <div class="item"><div class="item-head"><div class="item-title">Freelance Tester</div><div class="item-time">2024 - Present</div></div><div class="item-sub">Testerworks & GitHub</div><div>Software quality testing and validation, including MI snap Dev App (passport/ID verification reliability).</div></div>
 
         <div class="item"><div class="item-head"><div class="item-title">Mobile Developer</div><div class="item-time">Oct. - Nov. 2025</div></div><div class="item-sub">SES, Lomé</div><div>Built SES Mobile (Supabase backend): clients, agents, locations, shifts, attendance, and notifications.</div></div>
 
-        <div class="item"><div class="item-head"><div class="item-title">Media Production Lead</div><div class="item-time">Jun. 2025 - Present</div></div><div class="item-sub">Rekap, Lomé</div><div>Tech/culture media production, partnerships, administration, and coordination across 20+ projects.</div></div>
+        <div class="item"><div class="item-head"><div class="item-title">Media Production Lead</div><div class="item-time">Jun. 2025 - Present</div></div><div class="item-sub">Rekap, Lomé</div><div>Managed 20+ tech/culture media production projects: planning, task allocation, deadline and deliverable tracking, partner relations and administration.</div></div>
 
         <div class="item"><div class="item-head"><div class="item-title">Semi-finalist</div><div class="item-time">Apr. 2025</div></div><div class="item-sub">D-clic Entrepreneurship Competition, Lomé</div><div>Mayele project.</div></div>
 
@@ -81,7 +93,7 @@
 
         <div class="item"><div class="item-head"><div class="item-title">Speaker & Organizer</div><div class="item-time">Dec. 2024</div></div><div class="item-sub">Git & GitHub Fundamentals Event, Lomé</div><div>Event organization and technical talk.</div></div>
 
-        <div class="item"><div class="item-head"><div class="item-title">Network Technician</div><div class="item-time">Aug. 2023 - Dec. 2024</div></div><div class="item-sub">SOS Smart Group, Lomé</div><div>Network deployment/maintenance (CHU Tokoin, CHU Sylvanus Olympio, CHU University of Lomé).</div></div>
+        <div class="item"><div class="item-head"><div class="item-title">Network Technician</div><div class="item-time">Aug. 2023 - Dec. 2024</div></div><div class="item-sub">SOS Smart Group, Lomé</div><div>Network architecture design and overhaul of existing networks: new Cat6 structured cabling, high-density Wi-Fi, link redundancy and security hardening, then deployment and maintenance. Sites: CHU Sylvanus Olympio (Tokoin), CHU Kégué, University of Lomé.</div></div>
 
         <div class="item"><div class="item-head"><div class="item-title">Human AI Ambassador</div><div class="item-time">Jun. 2024 - Present</div></div><div class="item-sub">Human AI Initiative, Africa</div><div>Awareness and advocacy for practical AI supporting sustainable development.</div></div>
       </div>
@@ -103,7 +115,7 @@
           <li><strong>dbla</strong> (d-bla.com) - Multi-tenant shop platform: per-merchant storefronts (slug/subdomain), central admin back-office, FedaPay payments. Next.js + Prisma/PostgreSQL, Docker.</li>
           <li><strong>Gnonel.com</strong> (gnonel.com) - Laravel 11 web app for public procurement.</li>
           <li><strong>Afrique Informatique - Invoicing & Accounting</strong> (facturel.afriqueinformatique.net) - Laravel 12 app: admin dashboard, invoicing (quotes, invoices, approval) and accounting tracking. Collaborative project.</li>
-          <li><strong>SES & CGSP - Security-agency management app</strong> - Security/cleaning agency management (agents, assignments, attendance, notifications, admin), deployed for SES (sesachat.com) and CGSP (cgsp.gestion.com). Backend, security and DevOps (Coolify/Docker).</li>
+          <li><strong>SES & CGSP - Security-agency management app</strong> - Security/cleaning agency management (agents, assignments, attendance, notifications, admin), deployed for SES (sesachat.com), CGSP (cgsp.gestion.com) and SACIP (with an Android app). Backend, security and DevOps (Coolify/Docker).</li>
           <li><strong>SES Mobile - Operations Management (Supabase)</strong> - Mobile app for clients, agents, locations, shifts, attendance, and notifications.</li>
           <li><strong>Cheffe Citronnelle - Mobile App</strong> - React Native app for orders, tracking, delivery and mobile money payment.</li>
           <li><strong>WOOO - Mobile App</strong> - React Native / Expo social app (iOS &amp; Android): profile ranking by city/country/zone from real engagement, plus admin back-office. Supabase backend.</li>
@@ -125,7 +137,7 @@
       <div class="section">
         <h2>Skills</h2>
         <div class="chips">
-          <span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">NestJS</span><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">React Native</span><span class="chip">Supabase</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Coolify</span><span class="chip">CI/CD</span><span class="chip">WireGuard</span><span class="chip">Git/GitHub</span><span class="chip">Networking</span><span class="chip">MCP</span><span class="chip">Prisma</span><span class="chip">Vitest</span><span class="chip">Playwright</span><span class="chip">InfluxDB</span><span class="chip">Redis/BullMQ</span><span class="chip">Claude Code</span><span class="chip">Cursor</span><span class="chip">Google ADK</span><span class="chip">Gemini</span><span class="chip">Vertex AI</span><span class="chip">BigQuery</span><span class="chip">Fivetran</span><span class="chip">Firebase</span>
+          <span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">NestJS</span><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">React Native</span><span class="chip">Supabase</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Coolify</span><span class="chip">CI/CD</span><span class="chip">WireGuard</span><span class="chip">Git/GitHub</span><span class="chip">Jira</span><span class="chip">Project management</span><span class="chip">Networking</span><span class="chip">MCP</span><span class="chip">Prisma</span><span class="chip">Vitest</span><span class="chip">Playwright</span><span class="chip">InfluxDB</span><span class="chip">Redis/BullMQ</span><span class="chip">Claude Code</span><span class="chip">Cursor</span><span class="chip">Google ADK</span><span class="chip">Gemini</span><span class="chip">Vertex AI</span><span class="chip">BigQuery</span><span class="chip">Fivetran</span><span class="chip">Firebase</span>
         </div>
       </div>
 
@@ -144,6 +156,7 @@
       <div class="section">
         <h2>References</h2>
         <ul>
+          <li>Ismael KASSIME - Technical Advisor, GIZ Togo (ProDigiT project) | +228 90 19 44 84 | ismael.kassime@giz.de</li>
           <li>Michel Soo - Director, SOS Smart Group | +228 90 20 41 07 | contact@soosmart.group</li>
           <li>Parfait Toke - Founder, MiabeCampus & Drecio | +228 96 18 35 19 | parfaittoke18@gmail.com</li>
           <li>Agnilonda Pakou - Founder, Community Day · Software Engineer | +228 97 93 21 78 | pagnilonda@gmail.com</li>
@@ -156,7 +169,9 @@
       <div class="section">
         <h2>Community & Programs</h2>
         <ul>
+          <li>FCN Togo (Federation of Digital Communities): initiator of the federation of Togolese tech communities, constituent General Assembly at Djanta Tech Hub (Dec. 2026).</li>
           <li>PythonTogo: co-founder and co-organizer of PyCon Togo (Python community events in Togo).</li>
+          <li>Nanatech Summer Camp 2026 (GIZ / Togo Digital Agency / Djanta Tech Hub): vibe coding expert for 30 young women entrepreneurs.</li>
           <li>Teknolime: training initiative for young women on technology topics.</li>
           <li>Git & GitHub Fundamentals Event (Lomé): speaker & organizer (Dec. 2024).</li>
           <li>Human AI Initiative: Human AI Ambassador (Africa).</li>

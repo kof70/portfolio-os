@@ -101,26 +101,37 @@ export interface Event {
 
 export const personalInfo: PersonalInfo = {
   name: "DJAKPA Koffi Tepe Venougne",
-  title: "Lead Backend Engineer · DevSecOps · Laravel · Nest.js · Node.js | Human AI Ambassador | Co-founder of Python Togo & ETH Lome | Rekap",
+  title: "Founder of Fantôme (AI desktop assistant) · Lead Backend Engineer · DevSecOps · Laravel · Nest.js · Node.js | Human AI Ambassador | Co-founder of Python Togo & ETH Lome | Rekap",
   subtitle: "Lead Backend · DevSecOps · Fintech & Mobile Money · Media & production",
   location: "📍 Lome, Togo",
   avatar: "/assets/profile2.png",
-  bio: "Lead Backend Engineer and DevSecOps. Lead backend at alonu group in Nest.js - I designed the alonu.shop API (a platform connecting people with verified local artisans in Togo) and moved every group product onto a hardened self-hosted infrastructure (Coolify, Docker, CI/CD, WireGuard). Fintech is my main focus: I built the backend that orchestrates a microfinance core-banking system (SOAP PERFECTWS) and the BCEAO PI-SPI instant-payment rails, and I integrate mobile money (PayGate, FeexPay or FedaPay depending on the product) into most of the products I ship. Human AI Ambassador, co-founder of Python Togo and ETH Lome, production lead at Rekap, author of the Coolify MCP Server.",
+  bio: "Founder of Fantôme, an AI desktop assistant that acts in your apps with your approval (Windows, Linux, Android beta). Lead Backend Engineer and DevSecOps. Lead backend at alonu group in Nest.js - I designed the alonu.shop API (a platform connecting people with verified local artisans in Togo) and moved every group product onto a hardened self-hosted infrastructure (Coolify, Docker, CI/CD, WireGuard). Fintech is my main focus: I built the backend that orchestrates a microfinance core-banking system (SOAP PERFECTWS) and the BCEAO PI-SPI instant-payment rails, and I integrate mobile money (PayGate, FeexPay or FedaPay depending on the product) into most of the products I ship. Human AI Ambassador, co-founder of Python Togo and ETH Lome, production lead at Rekap, author of the Coolify MCP Server.",
   aboutParagraphs: [
     "I am a Lead Backend Engineer and DevSecOps practitioner based in Lome, Togo, working mainly on backend systems and infrastructure.",
+    "I founded Fantôme, an AI desktop assistant that sees the screen, shows where to click and acts in applications only after the user agrees (Tauri/Rust app for Windows and Linux GNOME, Android in beta). In 2026 I was also national expert (AI Vibe Coding Specialist) for a GIZ digital transformation project at the Nanatech Summer Camp.",
     "As lead backend at alonu group, I designed the API and backend architecture for alonu.shop - a platform connecting people with verified local artisans in Togo - and migrated every group product onto a new hardened self-hosted infrastructure (Coolify, Docker, CI/CD, private WireGuard mesh).",
     "Fintech is my main focus. I built the backend that orchestrates a microfinance core-banking system (SOAP PERFECTWS) and the BCEAO PI-SPI instant-payment rails, and I integrate mobile money - PayGate, FeexPay or FedaPay depending on the product - across the artisan platform, mobile apps, the chamber of trades, voting and ticketing platforms. Accounting and payroll modules ship in the BTP ERP and the ministry budget system.",
     "My scope also includes mobile development (React Native), web frontend delivery (mostly Next.js + TypeScript), and media production through Rekap, the media company I co-founded.",
-    "On the community side, I co-founded Python Togo and ETH Lome. I also build open-source tooling, including the Coolify MCP Server.",
+    "On the community side, I am setting up FCN Togo (Fédération des Communautés du Numérique), which brings together Togo's tech communities, and I co-founded Python Togo and ETH Lome. I also build open-source tooling, including the Coolify MCP Server.",
   ],
   bioShort:
-    "Lead Backend · DevSecOps · Fintech & Mobile Money · Human AI Ambassador · Co-founder of Python Togo & ETH Lome.",
+    "Founder of Fantôme · Lead Backend · DevSecOps · Fintech & Mobile Money · Human AI Ambassador · Co-founder of Python Togo & ETH Lome.",
   available: true,
 };
 
 // Du plus récent au plus ancien
 export const projects: Project[] = [
   // Company
+  {
+    id: "35",
+    title: "Fantôme - Assistant IA de bureau (fondateur)",
+    description:
+      "Assistant IA qui vit sur le bureau (Windows, Linux GNOME, Android en bêta) : il voit l'écran, montre où cliquer et agit dans les applications (clics, saisie, réglages) uniquement après l'accord de l'utilisateur, avec annulation. Île en haut de l'écran (état du PC, musique, presse-papiers, minuteurs, lanceur), voix locale (whisper.cpp, Piper, Silero VAD). App Tauri/Rust, extension GNOME Shell, serveur TypeScript/PostgreSQL, mises à jour signées et publication automatique par GitHub Actions, audit de sécurité. Site en anglais et français, lancé sur Product Hunt et Reddit (déc. 2026).",
+    tags: ["IA", "Agent", "Tauri", "Rust", "TypeScript", "GNOME", "Windows", "Computer use"],
+    liveUrl: "https://fantome.coolify.sesachat.com",
+    category: "web",
+    badge: "entreprise",
+  },
   {
     id: "16",
     title: "Titan",
@@ -236,8 +247,8 @@ export const projects: Project[] = [
     id: "23",
     title: "Gestion BTP - ERP chantiers (comptabilité & paie)",
     description:
-      "Application complète pour entreprise de BTP : chantiers, devis, factures, paie, pointages, stock, comptabilité et exports PDF/Excel, cartographie Leaflet. Next.js / React, PostgreSQL, Docker, tests Vitest & Playwright. v3, en production.",
-    tags: ["Next.js", "React", "PostgreSQL", "Comptabilité", "Paie", "Docker"],
+      "Application complète pour entreprise de BTP : chantiers, devis, factures, paie, pointages, stock, comptabilité et exports PDF/Excel, cartographie Leaflet. Next.js / React, PostgreSQL, Docker, tests Vitest & Playwright. v3, en production et déployée pour plusieurs entreprises clientes (une instance et une base par client) : AGFINTER (avec son site vitrine agfinter.com et l'application sur sous-domaine), SICONE (module chantiers : estimations versionnées, rapport journalier validé, stocks, avancement pondéré) et d'autres entreprises de BTP.",
+    tags: ["Next.js", "React", "PostgreSQL", "Comptabilité", "Paie", "Docker", "Multi-clients"],
     liveUrl: "https://btp.coolify.sesachat.com",
     category: "web",
   },
@@ -298,7 +309,7 @@ export const projects: Project[] = [
     id: "10",
     title: "SES & CGSP - Application de gestion pour agences de sécurité",
     description:
-      "Application de gestion d'agence de sécurité et de nettoyage (clients, agents, lieux d'affectation, créneaux, pointage, notifications, administration), déployée pour plusieurs clients : SES (sesachat.com) et CGSP (cgsp.gestion.com). Backend, sécurité applicative et DevOps ; deployment et monitoring (Coolify, Docker).",
+      "Application de gestion d'agence de sécurité et de nettoyage (clients, agents, lieux d'affectation, créneaux, pointage, notifications, administration), déployée pour plusieurs clients : SES (sesachat.com), CGSP (cgsp.gestion.com) et SACIP (avec application Android et bascule automatique entre serveurs). Backend, sécurité applicative et DevOps ; deployment et monitoring (Coolify, Docker).",
     tags: ["Backend", "DevOps", "Security", "Coolify", "Docker"],
     liveUrl: "https://sesachat.com/",
     category: "web",
@@ -435,6 +446,22 @@ export const projects: Project[] = [
 // Du plus récent au plus ancien
 export const experiences: Experience[] = [
   {
+    id: "40",
+    title: "Fondateur",
+    company: "Fantôme (assistant IA de bureau)",
+    period: "2026 - Present",
+    description:
+      "Conception, développement et lancement de Fantôme, un assistant IA qui agit dans les applications du bureau avec l'accord de l'utilisateur : application Windows et Linux (Tauri/Rust, extension GNOME), Android en bêta, serveur, site, publication des versions, sécurité et lancement international (Product Hunt, Reddit, annuaires).",
+  },
+  {
+    id: "41",
+    title: "Expert national - AI Vibe Coding Specialist",
+    company: "GIZ (via WINS Global Consult) · Nanatech Summer Camp 2026",
+    period: "Sept. - Oct. 2026",
+    description:
+      "Expert national pour le projet GIZ d'appui à la transformation numérique au Togo, au Nanatech Summer Camp 2026 (pré-incubation, Agence Togo Digital). Accompagnement de jeunes femmes porteuses de projets tech, de l'idée au prototype fonctionnel, grâce au développement assisté par IA ; encadrement de 5 équipes (Lafia Sna, AgriFlash, SmartAgriSecure, Agronova, AgriLink) et déploiement des projets du camp sur Coolify (23 applications, base PostgreSQL et Redis partagées).",
+  },
+  {
     id: "11",
     title: "Lead Backend Engineer & DevSecOps",
     company: "alonu group",
@@ -505,6 +532,14 @@ export const experiences: Experience[] = [
     period: "Dec. 2024",
     description:
       "Organisation et intervention sur les fondamentaux Git & GitHub.",
+  },
+  {
+    id: "42",
+    title: "Initiateur",
+    company: "FCN Togo - Fédération des Communautés du Numérique",
+    period: "2026 - Present",
+    description:
+      "Mise sur pied de la fédération qui coordonne et représente les communautés numériques togolaises (développement, IA, cybersécurité, open source…) : statuts, règlement intérieur et charte des membres, Assemblée Générale constitutive à Djanta Tech Hub (déc. 2026).",
   },
   {
     id: "3",
