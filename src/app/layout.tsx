@@ -167,7 +167,7 @@ export default function RootLayout({
                   },
                   sameAs: [
                     "https://github.com/kof70",
-                    "https://www.linkedin.com/in/djakpa-koffi-t%C3%A9p%C3%A9-v%C3%A9nougn%C3%A9-0a23a7251/",
+                    "https://www.linkedin.com/in/djakpa-koffi%C3%A9p%C3%A9-v%C3%A9nougn%C3%A9-0a23a7251/",
                   ],
                   knowsAbout: [
                     "Backend Development",

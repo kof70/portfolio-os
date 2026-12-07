@@ -634,8 +634,8 @@ export const contactLinks: ContactLink[] = [
     id: "linkedin",
     icon: "linkedin",
     label: "LinkedIn",
-    value: "linkedin.com/in/djakpakoffi",
-    href: "https://www.linkedin.com/in/djakpakoffi",
+    value: "linkedin.com/in/djakpa-koffi",
+    href: "https://www.linkedin.com/in/djakpa-koffi",
     hoverColor: "hover:text-blue-400",
   },
   {
